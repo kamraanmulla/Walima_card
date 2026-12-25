@@ -6,9 +6,27 @@ export interface TimeRemaining {
   isComplete: boolean;
 }
 
-export function calculateTimeRemaining(targetIso: string): TimeRemaining {
-  const targetMs = new Date(targetIso).getTime();
-  const nowMs = Date.now();
+/**
+ * Calculates timezone-safe remaining time against an explicit offset ISO timestamp
+ * (e.g. `2027-01-17T19:00:00+05:30` for Asia/Kolkata / IST).
+ * Never returns negative values; marks invalid or past targets as complete.
+ */
+export function calculateTimeRemaining(
+  targetIso: string,
+  nowMs: number = Date.now()
+): TimeRemaining {
+  const targetMs = Date.parse(targetIso);
+
+  if (!Number.isFinite(targetMs) || !Number.isFinite(nowMs)) {
+    return {
+      days: 0,
+      hours: 0,
+      minutes: 0,
+      seconds: 0,
+      isComplete: true,
+    };
+  }
+
   const diff = targetMs - nowMs;
 
   if (diff <= 0) {

@@ -80,11 +80,14 @@ export function CountdownSection() {
 
             {/* Countdown tiles */}
             {isComplete ? (
-              <div className="mt-10">
-                <p className="font-serif text-2xl italic text-gold-champagne sm:text-3xl">
-                  The auspicious day has arrived.
+              <div
+                aria-live="polite"
+                className="mx-auto mt-10 max-w-md rounded-[3px] border border-[#D4AF65]/50 bg-[#022C24]/75 px-6 py-7"
+              >
+                <p className="font-serif text-2xl italic text-[#D4AF65] sm:text-3xl">
+                  This auspicious occasion has arrived.
                 </p>
-                <p className="mt-2 font-serif text-base text-ivory-warm/80">
+                <p className="mt-2 font-serif text-base text-[#FFFDF5]/85">
                   {activeEvent.countdown.targetNote}
                 </p>
               </div>
